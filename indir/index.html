@@ -3,68 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Harfle — Türkçe Kelime Bulmaca</title>
-<meta name="description" content="Harfle, Türkçe kelime bulmaca oyunu. Google Play'den ücretsiz indir ya da tarayıcıda oyna.">
-<link rel="icon" href="harfle.png">
+<title>Swipe It Up ve Harfle — brn games</title>
+<meta name="description" content="Swipe It Up: kaydır, lavdan kaç. Google Play'de ücretsiz. Türkçe kelime bulmacası Harfle de burada.">
+<meta name="theme-color" content="#050a1c">
+<link rel="icon" href="swipe.png">
 
 <!-- Paylaşıldığında görünen kart -->
-<meta property="og:title" content="Harfle — Türkçe Kelime Bulmaca">
-<meta property="og:description" content="Her gün yeni bir kelime. Ücretsiz indir.">
-<meta property="og:image" content="https://burak-boran.github.io/indir/harfle.png">
+<meta property="og:title" content="Swipe It Up — Rekor 155.579, geçebilir misin?">
+<meta property="og:description" content="Kaydır, lavdan kaç. Google Play'de ücretsiz.">
+<meta property="og:image" content="https://burak-boran.github.io/indir/swipe.png">
 <meta property="og:type" content="website">
 
 <style>
-  :root {
-    --turkuaz: #14b8a6;
-    --mor: #7c3aed;
-    --yazi: #ffffff;
-    --soluk: rgba(255, 255, 255, 0.78);
-  }
+  :root { --neon: #22e6ff; --pembe: #ff4fb0; --sari: #ffd84d; --gece: #050a1c; }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
     min-height: 100svh;
-    padding: 48px 20px calc(40px + env(safe-area-inset-bottom));
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    background: var(--gece);
+  }
+
+  h1, h2, p { margin: 0; }
+
+  /* ---- Swipe It Up: sahne telefonda gerçek oynanışın önünde durur */
+  .swipe {
+    position: relative;
+    min-height: 76svh;
+    padding: 40px 20px 34px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 22px;
+    justify-content: flex-end;
+    gap: 14px;
     text-align: center;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--yazi);
-    background: linear-gradient(170deg, var(--turkuaz) 0%, #2563eb 48%, var(--mor) 100%);
+    overflow: hidden;
   }
 
-  .ikon {
-    width: 112px;
-    height: 112px;
-    border-radius: 26px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  .oyun { position: absolute; inset: 0; }
+  .oyun video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 9%; display: block; }
+  .oyun::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5,10,28,.12) 0%, rgba(5,10,28,.3) 34%, rgba(5,10,28,.9) 68%, var(--gece) 100%);
   }
 
-  h1 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
+  .bilgi { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
-  p { margin: 0; max-width: 24rem; font-size: 1.05rem; line-height: 1.55; color: var(--soluk); }
+  /* Telefonda simge topu örtüyor; yalnızca geniş ekranda görünür. */
+  .ikon { display: none; box-shadow: 0 0 34px rgba(34, 230, 255, .55); }
 
-  /* Karolar: oyunun kendi görsel dili, tek bakışta "bu bir kelime oyunu" diyor. */
-  .karolar { display: flex; gap: 8px; }
-
-  .karo {
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    font-size: 1.3rem;
-    font-weight: 800;
-    background: rgba(255, 255, 255, 0.22);
+  h1 {
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: .5px;
+    text-shadow: 0 0 22px rgba(34, 230, 255, .85), 0 0 4px var(--neon);
   }
 
-  .karo.dogru { background: #4ade80; color: #0f172a; }
-  .karo.yer { background: #fcd34d; color: #0f172a; }
+  .rekor { font-size: 1.12rem; font-weight: 700; }
+  .rekor b { color: var(--sari); font-weight: 900; text-shadow: 0 0 14px rgba(255, 216, 77, .6); }
 
   .indir {
     display: flex;
@@ -76,58 +78,112 @@
     margin-top: 6px;
     padding: 18px 24px;
     border-radius: 999px;
-    background: #ffffff;
-    color: #111827;
+    background: #fff;
+    color: #0b1230;
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 0 34px rgba(34, 230, 255, .5);
   }
-
   .indir:active { transform: translateY(1px); }
 
-  .web {
-    color: var(--yazi);
-    font-size: 1rem;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    opacity: 0.9;
-  }
+  /* ---- Harfle: ikinci oyun, kendi renkleriyle */
+  .diger { padding: 6px 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
-  footer { margin-top: 10px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+  .harfle {
+    width: 100%;
+    max-width: 26rem;
+    padding: 18px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #14b8a6 0%, #2563eb 52%, #7c3aed 100%);
+  }
+  .ust { display: flex; align-items: center; gap: 14px; }
+  .ust img { width: 60px; height: 60px; border-radius: 15px; flex: none; }
+  .harfle h2 { font-size: 1.3rem; font-weight: 800; }
+  .harfle p { font-size: .95rem; color: rgba(255, 255, 255, .85); }
+
+  .dugmeler { display: flex; gap: 10px; margin-top: 16px; }
+  .dugmeler a {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 999px;
+    text-align: center;
+    font-size: .98rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, .2);
+  }
+  .dugmeler a.ana { background: #fff; color: #111827; }
+
+  footer { font-size: .85rem; color: rgba(255, 255, 255, .55); }
+
+  a:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; }
+
+  /* ---- Bilgisayar: oynanış telefon boyunda solda, yazı sağda */
+  @media (min-width: 820px) {
+    body { background: radial-gradient(60rem 40rem at 28% 38%, #0c2a55 0%, var(--gece) 70%); }
+    .swipe { min-height: 0; max-width: 1040px; margin: 0 auto; padding: 48px 40px 40px; flex-direction: row; justify-content: center; gap: 84px; text-align: left; overflow: visible; }
+    .oyun { position: relative; inset: auto; flex: none; height: min(66svh, 620px); aspect-ratio: 432 / 936; border-radius: 34px; overflow: hidden; border: 3px solid var(--neon); box-shadow: 0 0 60px rgba(34, 230, 255, .35); }
+    .oyun::after { display: none; }
+    .bilgi { width: auto; align-items: flex-start; gap: 20px; }
+    .ikon { display: block; width: 104px; height: 104px; border-radius: 26px; }
+    h1 { font-size: 4.2rem; white-space: nowrap; }
+    .rekor { font-size: 1.4rem; }
+    .indir { width: auto; padding: 19px 38px; }
+    .harfle { max-width: 760px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .dugmeler { margin: 0; flex: none; }
+    .dugmeler a { padding: 13px 24px; white-space: nowrap; }
+  }
 </style>
 </head>
 <body>
-  <img class="ikon" src="harfle.png" alt="Harfle">
-
-  <h1>Harfle</h1>
-
-  <div class="karolar" aria-hidden="true">
-    <span class="karo dogru">H</span>
-    <span class="karo">A</span>
-    <span class="karo yer">R</span>
-    <span class="karo">F</span>
-    <span class="karo dogru">L</span>
-    <span class="karo">E</span>
-  </div>
-
-  <p>Türkçe kelime bulmacası. Her gün yeni bir kelime, 100 seviyelik tırmanış ve sınırsız mod. Ücretsiz.</p>
-
-  <!-- Mağaza bağlantısı bu sayfadan veriliyor: Instagram ve benzeri
+  <!-- Mağaza bağlantıları bu sayfadan veriliyor: Instagram ve benzeri
        uygulamaların gömülü tarayıcısı play.google.com adresini doğrudan
        açamıyor, sayfa içinden yapılan tıklamada ise Play açılıyor. -->
-  <a class="indir" href="https://play.google.com/store/apps/details?id=com.brngames.harfle">
-    <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true">
-      <path fill="#00D0FF" d="M1.5 1.2 13.4 13 1.5 24.8A2.4 2.4 0 0 1 .7 23V3a2.4 2.4 0 0 1 .8-1.8z"/>
-      <path fill="#00F076" d="M1.5 1.2a2 2 0 0 1 2-.1L17.6 9l-4.2 4z"/>
-      <path fill="#FF3A44" d="M13.4 13l4.2 4-14.1 7.9a2 2 0 0 1-2-.1z"/>
-      <path fill="#FFC400" d="M17.6 9l4.3 2.4c1.4.8 1.4 2.4 0 3.2L17.6 17l-4.2-4z"/>
-    </svg>
-    Google Play'den indir
-  </a>
+  <main class="swipe">
+    <div class="oyun" aria-hidden="true">
+      <video src="swipe.mp4" poster="swipe-kare.jpg" autoplay muted loop playsinline></video>
+    </div>
+    <div class="bilgi">
+      <img class="ikon" src="swipe.png" alt="">
+      <h1>SWIPE IT UP</h1>
+      <p class="rekor">Rekor <b>155.579</b>. Geçebilir misin?</p>
+      <a class="indir" href="https://play.google.com/store/apps/details?id=com.brngames.swipeitup">
+        <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true">
+          <path fill="#00D0FF" d="M1.5 1.2 13.4 13 1.5 24.8A2.4 2.4 0 0 1 .7 23V3a2.4 2.4 0 0 1 .8-1.8z"/>
+          <path fill="#00F076" d="M1.5 1.2a2 2 0 0 1 2-.1L17.6 9l-4.2 4z"/>
+          <path fill="#FF3A44" d="M13.4 13l4.2 4-14.1 7.9a2 2 0 0 1-2-.1z"/>
+          <path fill="#FFC400" d="M17.6 9l4.3 2.4c1.4.8 1.4 2.4 0 3.2L17.6 17l-4.2-4z"/>
+        </svg>
+        Google Play'den indir
+      </a>
+    </div>
+  </main>
 
-  <a class="web" href="https://burak-boran.github.io/harfle">Tarayıcıda oyna</a>
+  <section class="diger">
+    <div class="harfle">
+      <div class="ust">
+        <img src="harfle.png" alt="">
+        <div>
+          <h2>Harfle</h2>
+          <p>Türkçe kelime bulmacası</p>
+        </div>
+      </div>
+      <div class="dugmeler">
+        <a class="ana" href="https://play.google.com/store/apps/details?id=com.brngames.harfle">İndir</a>
+        <a href="https://burak-boran.github.io/harfle">Tarayıcıda oyna</a>
+      </div>
+    </div>
+    <footer>brn games</footer>
+  </section>
 
-  <footer>brn games</footer>
+  <script>
+    // Hareketi azaltmak isteyenlerde oynanış durur, kapak karesi kalır.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.querySelector('video');
+      v.removeAttribute('autoplay'); v.pause(); v.load();
+    }
+  </script>
 </body>
 </html>
