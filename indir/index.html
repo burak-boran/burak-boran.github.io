@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Swipe It Up ve Harfle — brn games</title>
-<meta name="description" content="Swipe It Up: kaydır, lavdan kaç. Google Play'de ücretsiz. Türkçe kelime bulmacası Harfle de burada.">
+<title>Swipe It Up — brn games</title>
+<meta name="description" content="Swipe It Up: swipe fast, outrun the lava. Free on Google Play.">
 <meta name="theme-color" content="#050a1c">
 <link rel="icon" href="swipe.png">
 
-<!-- Paylaşıldığında görünen kart -->
-<meta property="og:title" content="Swipe It Up — Rekor 155.579, geçebilir misin?">
-<meta property="og:description" content="Kaydır, lavdan kaç. Google Play'de ücretsiz.">
+<!-- Paylaşıldığında görünen kart: kişiye göre değişemez, İngilizce -->
+<meta property="og:title" content="Swipe It Up — Record 155,579. Can you beat it?">
+<meta property="og:description" content="Swipe fast, outrun the lava. Free on Google Play.">
 <meta property="og:image" content="https://burak-boran.github.io/indir/swipe.png">
 <meta property="og:type" content="website">
 
@@ -118,7 +118,12 @@
 
   footer { font-size: .85rem; color: rgba(255, 255, 255, .55); }
 
-  a:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; }
+  /* ---- Dil düğmesi */
+  .dil { position: absolute; z-index: 2; top: calc(12px + env(safe-area-inset-top)); right: 12px; display: flex; padding: 3px; border-radius: 999px; background: rgba(5, 10, 28, .82); border: 1px solid rgba(255, 255, 255, .22); }
+  .dil button { min-width: 44px; min-height: 38px; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .75); font: 700 .9rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .dil button[aria-pressed="true"] { background: #fff; color: #0b1230; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; }
 
   /* ---- Bilgisayar: oynanış telefon boyunda solda, yazı sağda */
   @media (min-width: 820px) {
@@ -138,6 +143,11 @@
 </style>
 </head>
 <body>
+  <div class="dil" role="group" aria-label="Language / Dil">
+    <button type="button" data-dil="tr">TR</button>
+    <button type="button" data-dil="en">EN</button>
+  </div>
+
   <!-- Mağaza bağlantıları bu sayfadan veriliyor: Instagram ve benzeri
        uygulamaların gömülü tarayıcısı play.google.com adresini doğrudan
        açamıyor, sayfa içinden yapılan tıklamada ise Play açılıyor. -->
@@ -148,7 +158,7 @@
     <div class="bilgi">
       <img class="ikon" src="swipe.png" alt="">
       <h1>SWIPE IT UP</h1>
-      <p class="rekor">Rekor <b>155.579</b>. Geçebilir misin?</p>
+      <p class="rekor" data-tr="Rekor <b>155.579</b>. Geçebilir misin?">Record <b>155,579</b>. Can you beat it?</p>
       <a class="indir" href="https://play.google.com/store/apps/details?id=com.brngames.swipeitup">
         <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true">
           <path fill="#00D0FF" d="M1.5 1.2 13.4 13 1.5 24.8A2.4 2.4 0 0 1 .7 23V3a2.4 2.4 0 0 1 .8-1.8z"/>
@@ -156,7 +166,7 @@
           <path fill="#FF3A44" d="M13.4 13l4.2 4-14.1 7.9a2 2 0 0 1-2-.1z"/>
           <path fill="#FFC400" d="M17.6 9l4.3 2.4c1.4.8 1.4 2.4 0 3.2L17.6 17l-4.2-4z"/>
         </svg>
-        Google Play'den indir
+        <span data-tr="Google Play'den indir">Get it on Google Play</span>
       </a>
     </div>
   </main>
@@ -167,18 +177,38 @@
         <img src="harfle.png" alt="">
         <div>
           <h2>Harfle</h2>
-          <p>Türkçe kelime bulmacası</p>
+          <p data-tr="Türkçe kelime bulmacası">Turkish word puzzle</p>
         </div>
       </div>
       <div class="dugmeler">
-        <a class="ana" href="https://play.google.com/store/apps/details?id=com.brngames.harfle">İndir</a>
-        <a href="https://burak-boran.github.io/harfle">Tarayıcıda oyna</a>
+        <a class="ana" href="https://play.google.com/store/apps/details?id=com.brngames.harfle" data-tr="İndir">Download</a>
+        <a href="https://burak-boran.github.io/harfle" data-tr="Tarayıcıda oyna">Play in browser</a>
       </div>
     </div>
     <footer>brn games</footer>
   </section>
 
   <script>
+    // Dil: önce kişinin seçimi, yoksa telefonun dili. Türkçe değilse İngilizce.
+    // Yeni yazı eklerken İngilizcesi içeriğe, Türkçesi data-tr'ye yazılır.
+    (() => {
+      const yazilar = [...document.querySelectorAll('[data-tr]')].map(e => [e, e.innerHTML, e.dataset.tr]);
+      const dugmeler = document.querySelectorAll('[data-dil]');
+      const uygula = dil => {
+        document.documentElement.lang = dil;
+        document.title = dil === 'tr' ? 'Swipe It Up ve Harfle — brn games' : 'Swipe It Up — brn games';
+        yazilar.forEach(([e, en, tr]) => { e.innerHTML = dil === 'tr' ? tr : en; });
+        dugmeler.forEach(d => d.setAttribute('aria-pressed', d.dataset.dil === dil));
+      };
+      let secim = null;
+      try { secim = localStorage.getItem('indir-dil'); } catch (e) {}
+      uygula(secim || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+      dugmeler.forEach(d => d.addEventListener('click', () => {
+        uygula(d.dataset.dil);
+        try { localStorage.setItem('indir-dil', d.dataset.dil); } catch (e) {}
+      }));
+    })();
+
     // Hareketi azaltmak isteyenlerde oynanış durur, kapak karesi kalır.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const v = document.querySelector('video');
